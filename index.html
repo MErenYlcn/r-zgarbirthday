@@ -19,6 +19,12 @@
     videolar: "gamevideo/video", // sağ üst – oyun video anları → gamevideo/video1.mp4, video2.mp4 ...
     fotolar:  "foto",        // sağ alt – oyun foto anları   → foto1.jpg, foto2.png ...
     cizimler: "cizim",       // sol alt – eski çizimler      → cizim1.jpg, cizim2.jpg ...
+    // Her medyanın altına yazılacak açıklamalar (sırayla: 1., 2., 3. dosya...). Boş bırakılabilir.
+    aciklamalar: {
+      videolar: ["bi tık fail", "gapsın hazin sonu"],   // video1 = Valorant, video2 = GTA
+      fotolar:  [],
+      cizimler: []
+    },
     nahDayi:  "nahdayi.png",                           // 1. hediyeden çıkacak resim
     // 2. (son) hediyeden çıkacaklar:
     sonBaslik: "Asıl hediye 🎉",
@@ -100,6 +106,9 @@
   .cizimler .galeri{background:#ffffff}
   .cizimler .galeri img{object-fit:contain}
   @keyframes sol{from{opacity:0;transform:scale(1.04)}}
+  .altyazi{margin-top:8px;text-align:center;font-family:"Baloo 2","Nunito",sans-serif;font-weight:600;
+    font-size:clamp(13px,1.05vw,16px);color:var(--yazi);min-height:1.4em;line-height:1.4}
+  .altyazi:empty{display:none}
   .galeri .bos{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soluk);font-size:14px;padding:12px;line-height:1.5}
   .cizimler .galeri .bos{color:#9b8f78}
   .ok{position:absolute;top:50%;transform:translateY(-50%);border:none;cursor:pointer;width:32px;height:32px;border-radius:50%;
@@ -404,10 +413,13 @@
   function galeriKur(ad, tur){
     const kutu = document.getElementById("g-" + ad);
     const g = { liste:[], i:0 };
+    const altyazi = document.createElement("div"); altyazi.className = "altyazi";
+    kutu.after(altyazi);
     galeriler[ad] = g;
     g.git = n => { g.i = (n + g.liste.length) % g.liste.length; g.ciz(); };
     g.ciz = () => {
       kutu.innerHTML = "";
+      altyazi.textContent = g.liste.length ? ((AYAR.aciklamalar[ad] || [])[g.i] || "") : "";
       if(!g.liste.length){ kutu.innerHTML = `<div class="bos">${g.yukleniyor ? "Yükleniyor..." : "Henüz bir şey yok"}</div>`; return; }
       const el = document.createElement(tur === "video" ? "video" : "img");
       el.src = g.liste[g.i];
