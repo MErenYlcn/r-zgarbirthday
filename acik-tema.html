@@ -19,6 +19,11 @@
     videolar: "gamevideo/video", // sağ üst – oyun video anları → gamevideo/video1.mp4, video2.mp4 ...
     fotolar:  "foto",        // sağ alt – oyun foto anları   → foto1.jpg, foto2.png ...
     cizimler: "cizim",       // sol alt – eski çizimler      → cizim1.jpg, cizim2.jpg ...
+    // videoların üstüne çıkacak yazılar (sırayla video1, video2 ...)
+    videoYazilari: [
+      "bi tık fail",          // video1 = Valorant
+      "gapsın hazin sonu"     // video2 = GTA
+    ],
     // fotoların altına çıkacak yazılar (sırayla foto1, foto2, foto3 ...)
     fotoYazilari: [
       "Xayah Rakan bulamadık",
@@ -31,7 +36,6 @@
       "ilk yaptıgım minnak süprizkine, gözlerini beraber ayarladıydık",
       "tamamen random ben bile unutmuşum ÖÇMSADMSDAMÖÇSDA"
     ],
-    nahDayi:  "nahdayi.png",                           // 1. hediyeden çıkacak resim
     // 2. (son) hediyeden çıkacaklar:
     sonBaslik: "Asıl hediye 🎉",
     sonMesaj:  "Buraya son mesajını yaz. İyi ki varsın kardeşim!",
@@ -41,9 +45,9 @@
 
 <style>
   :root{
-    --bg:#0a1912; --bg2:#13362a;
-    --kart:rgba(255,255,255,.06); --kenar:rgba(255,255,255,.14);
-    --yazi:#ffffff; --soluk:rgba(255,255,255,.62);
+    --bg:#eef6f1; --bg2:#fffaf4;
+    --kart:rgba(255,255,255,.82); --kenar:rgba(18,70,45,.10);
+    --yazi:#12372a; --soluk:rgba(18,55,42,.55);
     --pembe:#2ecc71; --pembe2:#ffffff; --altin:#ff8a1f; --altin2:#e0600a; --mavi:#ffffff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -51,9 +55,9 @@
   body{
     font-family:"Nunito",system-ui,sans-serif;color:var(--yazi);overflow:hidden;
     background:
-      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(46,204,113,.16), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(46,204,113,.18), transparent 70%),
       radial-gradient(ellipse 40% 40% at 85% 15%, rgba(255,138,31,.12), transparent 70%),
-      radial-gradient(ellipse 40% 40% at 10% 85%, rgba(255,255,255,.05), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 85%, rgba(255,138,31,.10), transparent 70%),
       linear-gradient(160deg,var(--bg2),var(--bg));
   }
   h1,h2,.baslik,.tikla{font-family:"Baloo 2","Nunito",sans-serif}
@@ -62,18 +66,18 @@
 
   /* arka plan: kesikli yörünge + yıldızlar */
   .yorunge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .yorunge ellipse{fill:none;stroke:rgba(255,138,31,.45);stroke-width:2;stroke-dasharray:2 14;stroke-linecap:round;
+  .yorunge ellipse{fill:none;stroke:rgba(255,138,31,.55);stroke-width:2;stroke-dasharray:2 14;stroke-linecap:round;
     animation:akis 60s linear infinite}
   @keyframes akis{to{stroke-dashoffset:-800}}
-  .yildiz{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.2;animation:parla 3s ease-in-out infinite}
-  @keyframes parla{50%{opacity:.9;transform:scale(1.6)}}
+  .yildiz{position:absolute;width:5px;height:5px;border-radius:50%;background:#2ecc71;opacity:.15;animation:parla 3s ease-in-out infinite}
+  @keyframes parla{50%{opacity:.55;transform:scale(1.6)}}
 
   /* kartlar */
   .kart{
     position:absolute;display:flex;flex-direction:column;min-height:0;padding:14px;
     background:var(--kart);border:1px solid var(--kenar);border-radius:22px;
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    box-shadow:0 20px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+    box-shadow:0 18px 45px rgba(18,70,45,.10), 0 2px 6px rgba(18,70,45,.05);
     animation:gir .8s cubic-bezier(.2,1,.3,1) both;
   }
   @keyframes gir{from{opacity:0;transform:translateY(20px) scale(.97)}}
@@ -88,28 +92,28 @@
   .baslik .ikon{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;margin-right:8px;font-size:15px}
   .sag-ust .ikon{background:rgba(46,204,113,.22)}
   .sag-alt .ikon{background:rgba(255,138,31,.22)}
-  .sol-alt .ikon{background:rgba(255,255,255,.12)}
+  .sol-alt .ikon{background:rgba(18,70,45,.07)}
   .ekle{font-family:"Nunito",sans-serif;font-size:12px;font-weight:700;color:var(--soluk);cursor:pointer;
     padding:4px 10px;border-radius:999px;border:1px solid var(--kenar);transition:.2s;white-space:nowrap}
-  .ekle:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .ekle:hover{color:var(--yazi);background:rgba(18,70,45,.06)}
   .ekle input{display:none}
 
   /* doğum günü kartı */
   .sol-ust{justify-content:center;align-items:flex-start;padding:22px;overflow:hidden;
-    background:linear-gradient(150deg,rgba(46,204,113,.25),rgba(255,138,31,.12) 70%),var(--kart)}
-  .rozet{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--altin);
-    background:rgba(255,138,31,.16);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+    background:linear-gradient(150deg,rgba(46,204,113,.16),rgba(255,138,31,.10) 70%),#fff}
+  .rozet{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d85a00;
+    background:rgba(255,138,31,.14);padding:4px 10px;border-radius:999px;margin-bottom:10px}
   .sol-ust h1{font-size:clamp(24px,2.6vw,44px);line-height:1;font-weight:800}
-  .sol-ust h1 span{display:block;background:linear-gradient(90deg,var(--altin),#ffb35c);
+  .sol-ust h1 span{display:block;background:linear-gradient(90deg,#e85d00,var(--altin));
     -webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
   .sol-ust p{margin-top:10px;color:var(--soluk);font-size:clamp(13px,1.05vw,16px)}
-  .pasta{position:absolute;right:-10px;bottom:-14px;font-size:clamp(50px,5vw,84px);opacity:.25;transform:rotate(-12deg)}
+  .pasta{position:absolute;right:-10px;bottom:-14px;font-size:clamp(50px,5vw,84px);opacity:.35;transform:rotate(-12deg)}
 
   /* galeriler */
-  .galeri{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:14px;background:rgba(0,0,0,.3)}
+  .galeri{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:14px;background:#f1f7f3;border:1px solid rgba(18,70,45,.07)}
   .galeri img,.galeri video{width:100%;height:100%;object-fit:cover;display:block;animation:sol .5s ease both}
   .galeri video{object-fit:contain;background:#000}
-  .cizimler .galeri{background:#ffffff}
+  .cizimler .galeri{background:#fffdf9}
   .cizimler .galeri img{object-fit:contain}
   @keyframes sol{from{opacity:0;transform:scale(1.04)}}
   .galeri .bos{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soluk);font-size:14px;padding:12px;line-height:1.5}
@@ -120,13 +124,13 @@
   .ok:hover{background:rgba(20,12,40,.85)}
   .ok.sol{left:8px}.ok.sag{right:8px}
   .noktalar{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;z-index:2}
-  .noktalar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:.2s}
-  .noktalar i.aktif{background:#fff;width:16px;border-radius:3px}
-  .cizimler .noktalar i{background:rgba(0,0,0,.2)}.cizimler .noktalar i.aktif{background:#333}
+  .noktalar i{width:6px;height:6px;border-radius:50%;background:rgba(18,55,42,.25);transition:.2s}
+  .noktalar i.aktif{background:#1fa35a;width:16px;border-radius:3px}
+  
 
   /* ===== hediye ===== */
   .orta{align-items:center;justify-content:center;overflow:visible;
-    background:radial-gradient(circle at 50% 55%,rgba(46,204,113,.14),transparent 60%),var(--kart)}
+    background:radial-gradient(circle at 50% 55%,rgba(46,204,113,.20),transparent 62%),#fff}
   .hediye{position:relative;width:min(72%,50vh);aspect-ratio:300/340;cursor:pointer;margin-top:4%}
   .hediye:not(.acik){animation:zipla 2.6s ease-in-out infinite;transform-origin:50% 90%}
   .hediye:not(.acik):hover{animation-duration:1s}
@@ -140,9 +144,9 @@
   .nah{position:absolute;left:50%;top:38%;width:78%;z-index:1;pointer-events:none;opacity:0;
     transform:translate(-50%,0) scale(.3);transition:transform .9s cubic-bezier(.2,1.6,.4,1) .2s,opacity .25s .2s}
   .hediye.acik .nah{opacity:1;transform:translate(-50%,-78%) scale(1);z-index:4}
-  .nah img{width:100%;display:block;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 4px #fff}
+  .nah img{width:100%;display:block;border-radius:16px;box-shadow:0 20px 50px rgba(18,55,42,.3),0 0 0 4px #fff}
   .nah .yedek{display:none;border-radius:16px;background:#fff;color:#1d1430;padding:18px;text-align:center;
-    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(26px,3vw,44px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(26px,3vw,44px);box-shadow:0 20px 50px rgba(18,55,42,.25);border:1px solid rgba(18,70,45,.1)}
   .nah .yedek small{display:block;font-family:"Nunito",sans-serif;font-size:13px;font-weight:500;color:#776}
 
   .tikla{position:relative;margin-top:18px;font-size:clamp(18px,1.6vw,24px);font-weight:800;cursor:pointer;user-select:none;
@@ -165,8 +169,8 @@
 
   /* bulanık perde */
   .perde{position:absolute;inset:0;z-index:5;border-radius:inherit;cursor:pointer;display:grid;place-items:center;
-    background:rgba(10,25,18,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:opacity .5s,backdrop-filter .5s}
-  .perde span{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(14px,1.2vw,18px);color:#ffffff;
+    background:rgba(255,255,255,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:opacity .5s,backdrop-filter .5s}
+  .perde span{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(14px,1.2vw,18px);color:#12372a;
     padding:8px 16px;border-radius:999px;background:rgba(255,138,31,.16);border:1px solid rgba(255,138,31,.45);
     display:flex;align-items:center;gap:6px;animation:nabiz2 1.6s ease-in-out infinite;text-align:center}
   .perde:hover span{background:rgba(255,138,31,.28)}
@@ -194,7 +198,7 @@
   .son .mesaj img{width:100%;max-height:30vh;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
 
   .durum{display:none;margin-top:18px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(15px,1.3vw,20px);
-    color:#ffffff;padding:8px 18px;border-radius:999px;background:rgba(46,204,113,.14);border:1px solid rgba(46,204,113,.45);
+    color:#12372a;padding:8px 18px;border-radius:999px;background:rgba(46,204,113,.14);border:1px solid rgba(46,204,113,.45);
     align-items:center;gap:10px}
   .durum.gorun{display:flex}
   .durum .adim{display:flex;gap:5px}
@@ -208,12 +212,13 @@
   .perde.bekle .no{background:rgba(18,70,45,.35)}
   .perde.salla span{animation:hayir .4s}
   @keyframes hayir{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-  .sag-ust .noktalar{bottom:auto;top:8px}
+  .sag-ust .noktalar{display:none}
+  .altyazi.ust{top:0;bottom:auto;padding:12px 12px 34px;background:linear-gradient(rgba(0,0,0,.7),transparent);pointer-events:none}
 
   /* bulanıkken kartın içi (başlık dahil) hiç görünmesin */
   .yan > :not(.perde){transition:opacity .6s .1s}
   .yan:not(.goruldu) > :not(.perde){opacity:0}
-  .perde{background-image:linear-gradient(135deg,rgba(46,204,113,.18),rgba(255,138,31,.12))}
+  .perde{background-image:linear-gradient(135deg,rgba(46,204,113,.14),rgba(255,138,31,.14))}
 
   /* foto: arkada bulanık dolgu + alt yazı */
   .galeri .arka{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.75);transform:scale(1.25)}
@@ -276,10 +281,6 @@
   <!-- ORTA: hediye -->
   <section class="kart orta">
     <div class="hediye" id="hediye" role="button" aria-label="Hediyeyi aç">
-      <div class="nah">
-        <img id="nahImg" alt="nah dayı">
-        <div class="yedek" id="nahYedek">NAH DAYI<small>nahdayi.png dosyasını klasöre koy</small></div>
-      </div>
 
       <svg class="govde" viewBox="0 0 300 340" aria-hidden="true">
         <defs>
@@ -293,7 +294,7 @@
             <stop offset="0" stop-color="#ffb35c"/><stop offset=".5" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e0600a"/>
           </linearGradient>
         </defs>
-        <ellipse cx="150" cy="318" rx="120" ry="12" fill="#000" opacity=".3"/>
+        <ellipse cx="150" cy="318" rx="120" ry="12" fill="#12372a" opacity=".14"/>
         <g clip-path="url(#kutuKes)">
           <rect x="44" y="140" width="212" height="170" fill="#1fa35a"/>
           <rect x="84"  y="140" width="34" height="170" fill="#ffffff"/>
@@ -302,6 +303,7 @@
           <rect x="44" y="140" width="212" height="14" fill="#000" opacity=".15"/>
           <rect x="44" y="140" width="212" height="170" fill="url(#isik)"/>
         </g>
+        <rect x="44" y="140" width="212" height="170" rx="10" fill="none" stroke="#12372a" stroke-opacity=".12" stroke-width="2"/>
         <!-- sarkan kurdele uçları -->
         <path d="M150 150 C 135 185, 120 205, 112 236 L 128 228 L 136 244 C 142 214, 150 190, 156 160 Z" fill="#e0600a"/>
         <path d="M156 152 C 168 200, 176 260, 188 334 L 202 318 L 218 330 C 200 262, 186 200, 166 150 Z" fill="url(#altinG)"/>
@@ -332,6 +334,7 @@
           <rect x="136" y="112" width="28" height="36" fill="url(#altinK)"/>
           <rect x="34" y="112" width="232" height="36" fill="url(#isikK)"/>
         </g>
+        <rect x="34" y="112" width="232" height="36" rx="9" fill="none" stroke="#12372a" stroke-opacity=".12" stroke-width="2"/>
         <ellipse cx="150" cy="116" rx="16" ry="12" fill="#ff8a1f"/>
         <ellipse cx="146" cy="113" rx="6" ry="4" fill="#fff" opacity=".5"/>
       </svg>
@@ -453,8 +456,8 @@
         const arka = document.createElement("img"); arka.className = "arka"; arka.src = g.liste[g.i]; arka.alt = "";
         el.className = "on"; kutu.append(arka, el);
       } else kutu.appendChild(el);
-      const yazi = ({ fotolar: AYAR.fotoYazilari, cizimler: AYAR.cizimYazilari }[ad] || [])[g.i];
-      if(yazi){ const d = document.createElement("div"); d.className = "altyazi"; d.textContent = yazi; kutu.appendChild(d); }
+      const yazi = ({ videolar: AYAR.videoYazilari, fotolar: AYAR.fotoYazilari, cizimler: AYAR.cizimYazilari }[ad] || [])[g.i];
+      if(yazi){ const d = document.createElement("div"); d.className = ad === "videolar" ? "altyazi ust" : "altyazi"; d.textContent = yazi; kutu.appendChild(d); }
       if(g.liste.length > 1){
         const sol = Object.assign(document.createElement("button"),{className:"ok sol",textContent:"‹",onclick:()=>g.git(g.i-1)});
         const sag = Object.assign(document.createElement("button"),{className:"ok sag",textContent:"›",onclick:()=>g.git(g.i+1)});
@@ -475,11 +478,6 @@
     const g = galeriler[ad]; if(g.liste.length > 1) g.git(g.i+1);
   }), 6500);
 
-  /* ---------- nah dayı ---------- */
-  const nahImg = document.getElementById("nahImg");
-  nahImg.src = AYAR.nahDayi;
-  nahImg.onerror = () => { nahImg.style.display="none"; document.getElementById("nahYedek").style.display="block"; };
-
   /* ---------- 1. hediye ---------- */
   const hediye = document.getElementById("hediye"), tikla = document.getElementById("tikla");
   const hediye2 = document.getElementById("hediye2"), durum = document.getElementById("durum");
@@ -492,13 +490,13 @@
     if(birinciAcildi) return;
     birinciAcildi = true;
     hediye.classList.add("acik"); tikla.classList.add("gizli"); konfeti(hediye);
-    // nah dayı biraz görünsün, sonra 2. hediye gelsin
-    setTimeout(() => hediye.classList.add("gecis"), 2600);
+    // kapak açılınca hemen anılar ve 2. hediye gelsin
+    setTimeout(() => hediye.classList.add("gecis"), 700);
     setTimeout(() => {
       hediye.style.display = "none"; tikla.style.display = "none";
       hediye2.classList.add("geldi"); durum.classList.add("gorun");
       document.body.classList.add("acildi");
-    }, 3100);
+    }, 1200);
   }
   hediye.onclick = ac; tikla.onclick = ac;
 
@@ -546,7 +544,7 @@
   let parca = [], calisiyor = false;
   function konfeti(hedef){
     const r = hedef.getBoundingClientRect(), x = r.left + r.width/2, y = r.top + r.height*.4;
-    const renk = ["#2ecc71","#ff8a1f","#ffffff","#1fa35a","#ffb35c","#ffffff"];
+    const renk = ["#2ecc71","#ff8a1f","#1fa35a","#ffb35c","#12372a","#ffd6ad"];
     for(let k=0;k<180;k++){
       const a = -Math.PI/2 + (Math.random()-.5)*Math.PI*1.4, h = 6 + Math.random()*10;
       parca.push({x,y,vx:Math.cos(a)*h,vy:Math.sin(a)*h,r:Math.random()*360,vr:(Math.random()-.5)*18,
