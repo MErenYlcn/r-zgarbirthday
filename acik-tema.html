@@ -37,9 +37,7 @@
       "tamamen random ben bile unutmuşum ÖÇMSADMSDAMÖÇSDA"
     ],
     // 2. (son) hediyeden çıkacaklar:
-    sonBaslik: "Asıl hediye 🎉",
-    sonMesaj:  "Buraya son mesajını yaz. İyi ki varsın kardeşim!",
-    sonResim:  ""                                      // istersen "son.jpg" gibi bir resim; boş bırakabilirsin
+    sonResim:  "son",   // son hediyeden çıkacak görsel: son.jpg / son.png ... (repo ana dizinine yükle)
   };
 </script>
 
@@ -239,6 +237,23 @@
   .sol-ust{top:9%!important;height:43%!important}
   .sol-ust .pasta{top:14px;right:14px;bottom:auto;font-size:26px;opacity:.95;transform:rotate(10deg)}
   .cizimler .altyazi{font-size:clamp(13px,1.05vw,16px);padding-top:40px}
+
+  /* ===== son hediyeden çıkan görsel ===== */
+  .hediye2.acik{transition:opacity .6s .5s,transform .6s .5s;opacity:0!important;transform:scale(.8)}
+  .sonFoto{position:absolute;inset:16px;z-index:6;border-radius:18px;overflow:hidden;cursor:zoom-in;
+    background:#0b1a13;box-shadow:0 24px 60px rgba(0,0,0,.35);border:3px solid #ff8a1f;
+    opacity:0;pointer-events:none;transform:translateY(25%) scale(.3);
+    transition:opacity .5s .55s,transform .9s cubic-bezier(.2,1.4,.4,1) .55s}
+  .sonFoto.gorun{opacity:1;pointer-events:auto;transform:none}
+  .sonFoto .arka{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.7);transform:scale(1.25)}
+  .sonFoto .on{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+  .sonFoto img[src=""],.sonFoto img:not([src]){display:none}
+  .bosFoto{position:absolute;inset:0;display:none;place-items:center;font-size:64px;opacity:.5}
+  .sonFoto.yok .bosFoto{display:grid}
+  .buyuk{position:fixed;inset:0;z-index:60;background:rgba(5,12,9,.88);display:none;place-items:center;cursor:zoom-out;padding:3vh 3vw}
+  .buyuk.ac{display:grid;animation:sol .3s ease both}
+  .buyuk img{max-width:100%;max-height:94vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  @media (max-width:800px){ .sonFoto{inset:12px} }
   .kart{z-index:1}
   canvas#konfeti{position:fixed;inset:0;pointer-events:none;z-index:50}
 
@@ -258,6 +273,7 @@
 </head>
 <body>
 <canvas id="konfeti"></canvas>
+<div class="buyuk" id="buyuk"><img id="buyukImg" alt=""></div>
 
 <main class="sahne" id="sahne">
   <svg class="yorunge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -340,47 +356,65 @@
       </svg>
     </div>
     <div class="hediye hediye2 kilitli" id="hediye2" aria-label="Son hediye">
-      <div class="nah son"><div class="mesaj"><h2 id="sonBaslik"></h2><p id="sonMesaj"></p><img id="sonResim" alt=""></div></div>
       <svg class="govde" viewBox="0 0 300 340" aria-hidden="true">
         <defs>
-          <pattern id="benek" width="30" height="30" patternUnits="userSpaceOnUse">
-            <circle cx="8" cy="8" r="4.5" fill="#fff" opacity=".9"/><circle cx="23" cy="23" r="4.5" fill="#fff" opacity=".9"/>
-          </pattern>
-          <clipPath id="kutuKes2"><rect x="52" y="128" width="196" height="182" rx="14"/></clipPath>
-          <linearGradient id="yesilG" x1="0" x2="1"><stop offset="0" stop-color="#4fe08f"/><stop offset=".5" stop-color="#2ecc71"/><stop offset="1" stop-color="#1a8a4a"/></linearGradient>
-          <linearGradient id="isik2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+          <clipPath id="kutuKesB"><rect x="44" y="140" width="212" height="170" rx="10"/></clipPath>
+          <linearGradient id="isikB" x1="0" x2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
+            <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+          </linearGradient>
+          <linearGradient id="altinGB" x1="0" x2="1">
+            <stop offset="0" stop-color="#ffb35c"/><stop offset=".5" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e0600a"/>
+          </linearGradient>
         </defs>
-        <ellipse cx="150" cy="318" rx="112" ry="12" fill="#12372a" opacity=".14"/>
-        <g clip-path="url(#kutuKes2)">
-          <rect x="52" y="128" width="196" height="182" fill="#ff8a1f"/>
-          <rect x="52" y="128" width="196" height="182" fill="url(#benek)"/>
-          <rect x="136" y="128" width="28" height="182" fill="url(#yesilG)"/>
-          <rect x="52" y="205" width="196" height="26" fill="url(#yesilG)"/>
-          <rect x="52" y="128" width="196" height="14" fill="#000" opacity=".14"/>
-          <rect x="52" y="128" width="196" height="182" fill="url(#isik2)"/>
+        <ellipse cx="150" cy="318" rx="120" ry="12" fill="#12372a" opacity=".14"/>
+        <g clip-path="url(#kutuKesB)">
+          <rect x="44" y="140" width="212" height="170" fill="#1fa35a"/>
+          <rect x="84"  y="140" width="34" height="170" fill="#ffffff"/>
+          <rect x="182" y="140" width="34" height="170" fill="#ffffff"/>
+          <rect x="138" y="140" width="24" height="170" fill="url(#altinGB)"/>
+          <rect x="44" y="140" width="212" height="14" fill="#000" opacity=".15"/>
+          <rect x="44" y="140" width="212" height="170" fill="url(#isikB)"/>
         </g>
+        <rect x="44" y="140" width="212" height="170" rx="10" fill="none" stroke="#12372a" stroke-opacity=".12" stroke-width="2"/>
+        <!-- sarkan kurdele uçları -->
+        <path d="M150 150 C 135 185, 120 205, 112 236 L 128 228 L 136 244 C 142 214, 150 190, 156 160 Z" fill="#e0600a"/>
+        <path d="M156 152 C 168 200, 176 260, 188 334 L 202 318 L 218 330 C 200 262, 186 200, 166 150 Z" fill="url(#altinGB)"/>
       </svg>
+
       <svg class="kapak" viewBox="0 0 300 340" aria-hidden="true">
         <defs>
-          <clipPath id="kapakKes2"><rect x="42" y="100" width="216" height="40" rx="10"/></clipPath>
-          <linearGradient id="yesilK" x1="0" x2="1"><stop offset="0" stop-color="#4fe08f"/><stop offset=".5" stop-color="#2ecc71"/><stop offset="1" stop-color="#1a8a4a"/></linearGradient>
+          <clipPath id="kapakKesB"><rect x="34" y="112" width="232" height="36" rx="9"/></clipPath>
+          <linearGradient id="altinKB" x1="0" x2="1">
+            <stop offset="0" stop-color="#ffb35c"/><stop offset=".5" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e0600a"/>
+          </linearGradient>
+          <linearGradient id="isikKB" x1="0" x2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+            <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#000" stop-opacity=".2"/>
+          </linearGradient>
         </defs>
-        <!-- yıldız fiyonk: dört yaprak -->
-        <path d="M150 104 C 120 96, 92 70, 104 56 C 118 44, 140 74, 150 102 Z" fill="url(#yesilK)"/>
-        <path d="M150 104 C 180 96, 208 70, 196 56 C 182 44, 160 74, 150 102 Z" fill="url(#yesilK)"/>
-        <path d="M150 104 C 112 104, 70 92, 72 76 C 76 62, 120 86, 150 102 Z" fill="#1a8a4a"/>
-        <path d="M150 104 C 188 104, 230 92, 228 76 C 224 62, 180 86, 150 102 Z" fill="#1a8a4a"/>
-        <path d="M150 102 C 142 76, 146 52, 150 40 C 154 52, 158 76, 150 102 Z" fill="#2ecc71"/>
-        <g clip-path="url(#kapakKes2)">
-          <rect x="42" y="100" width="216" height="40" fill="#ff8a1f"/>
-          <rect x="42" y="100" width="216" height="40" fill="url(#benek)"/>
-          <rect x="134" y="100" width="32" height="40" fill="url(#yesilK)"/>
-          <rect x="42" y="100" width="216" height="40" fill="url(#isik2)"/>
+        <!-- fiyonk -->
+        <path d="M150 116 C 120 86, 62 52, 44 74 C 28 96, 82 118, 146 120 Z" fill="url(#altinKB)"/>
+        <path d="M142 114 C 112 96, 82 82, 70 90 C 62 98, 96 112, 136 116 Z" fill="#b84d00" opacity=".55"/>
+        <path d="M150 116 C 160 80, 224 50, 252 66 C 274 82, 222 112, 154 120 Z" fill="url(#altinKB)"/>
+        <path d="M158 112 C 170 92, 212 76, 230 82 C 238 92, 206 106, 164 116 Z" fill="#b84d00" opacity=".55"/>
+        <!-- kapak -->
+        <g clip-path="url(#kapakKesB)">
+          <rect x="34" y="112" width="232" height="36" fill="#1fa35a"/>
+          <rect x="80"  y="112" width="38" height="36" fill="#ffffff"/>
+          <rect x="182" y="112" width="38" height="36" fill="#ffffff"/>
+          <rect x="136" y="112" width="28" height="36" fill="url(#altinKB)"/>
+          <rect x="34" y="112" width="232" height="36" fill="url(#isikKB)"/>
         </g>
-        <circle cx="150" cy="104" r="11" fill="#2ecc71"/><circle cx="147" cy="101" r="4" fill="#fff" opacity=".5"/>
+        <rect x="34" y="112" width="232" height="36" rx="9" fill="none" stroke="#12372a" stroke-opacity=".12" stroke-width="2"/>
+        <ellipse cx="150" cy="116" rx="16" ry="12" fill="#ff8a1f"/>
+        <ellipse cx="146" cy="113" rx="6" ry="4" fill="#fff" opacity=".5"/>
       </svg>
     </div>
     <div class="tikla" id="tikla">🎁 Tıkla, açılsın!</div>
+    <div class="sonFoto" id="sonFoto"><img class="arka" id="sonArka" alt=""><img class="on" id="sonImg" alt=""><div class="bosFoto">🖼️</div></div>
     <div class="durum" id="durum"><span id="durumYazi">🔒 Önce anıları aç</span><span class="adim"><i></i><i></i><i></i><i></i></span></div>
   </section>
 
@@ -477,9 +511,20 @@
   /* ---------- 1. hediye ---------- */
   const hediye = document.getElementById("hediye"), tikla = document.getElementById("tikla");
   const hediye2 = document.getElementById("hediye2"), durum = document.getElementById("durum");
-  document.getElementById("sonBaslik").textContent = AYAR.sonBaslik;
-  document.getElementById("sonMesaj").textContent = AYAR.sonMesaj;
-  if(AYAR.sonResim){ const im = document.getElementById("sonResim"); im.src = AYAR.sonResim; im.style.display = "block"; }
+  // son görsel: son.jpg / son.png / son.jpeg / son.webp hangisi varsa
+  const sonFoto = document.getElementById("sonFoto"), buyuk = document.getElementById("buyuk");
+  (async () => {
+    for(const u of ["jpg","png","jpeg","webp","gif"]){
+      const src = `${AYAR.klasor}${AYAR.sonResim}.${u}`;
+      if(await dene(src, "img")){
+        document.getElementById("sonImg").src = src; document.getElementById("sonArka").src = src;
+        document.getElementById("buyukImg").src = src; return;
+      }
+    }
+    sonFoto.classList.add("yok");
+  })();
+  sonFoto.onclick = () => { if(!sonFoto.classList.contains("yok")) buyuk.classList.add("ac"); };
+  buyuk.onclick = () => buyuk.classList.remove("ac");
 
   let birinciAcildi = false;
   function ac(){
@@ -530,6 +575,7 @@
     setTimeout(() => {
       hediye2.classList.remove("titre"); hediye2.classList.add("acik");
       durum.style.visibility = "hidden";
+      sonFoto.classList.add("gorun");
       konfeti(hediye2); setTimeout(() => konfeti(hediye2), 350);
     }, 1900);
   }
