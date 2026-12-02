@@ -248,7 +248,10 @@
   .sonFoto .arka{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.7);transform:scale(1.25)}
   .sonFoto .on{position:relative;width:100%;height:100%;object-fit:contain;display:block}
   .sonFoto img[src=""],.sonFoto img:not([src]){display:none}
-  .bosFoto{position:absolute;inset:0;display:none;place-items:center;font-size:64px;opacity:.5}
+  .bosFoto{position:absolute;inset:0;display:none;place-items:center;background:#f2f2f2}
+  .bosFoto .hata{display:flex;flex-direction:column;align-items:center;gap:10px;color:#8a8a8a;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}
+  .sonFoto.yok{cursor:default}
   .sonFoto.yok .bosFoto{display:grid}
   .buyuk{position:fixed;inset:0;z-index:60;background:rgba(5,12,9,.88);display:none;place-items:center;cursor:zoom-out;padding:3vh 3vw}
   .buyuk.ac{display:grid;animation:sol .3s ease both}
@@ -410,7 +413,7 @@
       </svg>
     </div>
     <div class="tikla" id="tikla">🎁 Tıkla, açılsın!</div>
-    <div class="sonFoto" id="sonFoto"><img class="arka" id="sonArka" alt=""><img class="on" id="sonImg" alt=""><div class="bosFoto">🖼️</div></div>
+    <div class="sonFoto" id="sonFoto"><img class="arka" id="sonArka" alt=""><img class="on" id="sonImg" alt=""><div class="bosFoto"><div class="hata"><svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"/><path d="M3 15l5-5 4 4"/><circle cx="15.5" cy="7.5" r="1.5"/><path d="M3 15v4a2 2 0 0 0 2 2h7"/><path d="M16 16l5 5M21 16l-5 5"/></svg><div>Görsel yüklenemedi</div></div></div></div>
     <div class="durum" id="durum"><span id="durumYazi">🔒 Önce anıları aç</span><span class="adim"><i></i><i></i><i></i><i></i></span></div>
   </section>
 
