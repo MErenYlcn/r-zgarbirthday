@@ -25,7 +25,6 @@
       fotolar:  [],
       cizimler: []
     },
-    nahDayi:  "nahdayi.png",                           // 1. hediyeden çıkacak resim
     // 2. (son) hediyeden çıkacaklar:
     sonBaslik: "Asıl hediye 🎉",
     sonMesaj:  "Buraya son mesajını yaz. İyi ki varsın kardeşim!",
@@ -248,11 +247,6 @@
   <!-- ORTA: hediye -->
   <section class="kart orta">
     <div class="hediye" id="hediye" role="button" aria-label="Hediyeyi aç">
-      <div class="nah">
-        <img id="nahImg" alt="nah dayı">
-        <div class="yedek" id="nahYedek">NAH DAYI<small>nahdayi.png dosyasını klasöre koy</small></div>
-      </div>
-
       <svg class="govde" viewBox="0 0 300 340" aria-hidden="true">
         <defs>
           <clipPath id="kutuKes"><rect x="44" y="140" width="212" height="170" rx="10"/></clipPath>
@@ -445,11 +439,6 @@
     const g = galeriler[ad]; if(g.liste.length > 1) g.git(g.i+1);
   }), 4500);
 
-  /* ---------- nah dayı ---------- */
-  const nahImg = document.getElementById("nahImg");
-  nahImg.src = AYAR.nahDayi;
-  nahImg.onerror = () => { nahImg.style.display="none"; document.getElementById("nahYedek").style.display="block"; };
-
   /* ---------- 1. hediye ---------- */
   const hediye = document.getElementById("hediye"), tikla = document.getElementById("tikla");
   const hediye2 = document.getElementById("hediye2"), durum = document.getElementById("durum");
@@ -462,13 +451,13 @@
     if(birinciAcildi) return;
     birinciAcildi = true;
     hediye.classList.add("acik"); tikla.classList.add("gizli"); konfeti(hediye);
-    // nah dayı biraz görünsün, sonra 2. hediye gelsin
-    setTimeout(() => hediye.classList.add("gecis"), 2600);
+    // kapak açılınca hemen anılar (görseller) ve 2. hediye gelsin
+    setTimeout(() => hediye.classList.add("gecis"), 700);
     setTimeout(() => {
       hediye.style.display = "none"; tikla.style.display = "none";
       hediye2.classList.add("geldi"); durum.classList.add("gorun");
       document.body.classList.add("acildi");
-    }, 3100);
+    }, 1200);
   }
   hediye.onclick = ac; tikla.onclick = ac;
 
