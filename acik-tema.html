@@ -473,10 +473,6 @@
   galeriKur("fotolar","img");
   galeriKur("cizimler","img");
 
-  // fotoğraflar ve çizimler kendiliğinden kaysın
-  setInterval(() => ["fotolar","cizimler"].forEach(ad => {
-    const g = galeriler[ad]; if(g.liste.length > 1) g.git(g.i+1);
-  }), 6500);
 
   /* ---------- 1. hediye ---------- */
   const hediye = document.getElementById("hediye"), tikla = document.getElementById("tikla");
